@@ -1,0 +1,15 @@
+account_id,account_code,account_name,account_type
+1,5000,Food Costs,P&L
+2,5100,Household Supplies,P&L
+3,5200,Incontinence Supplies,P&L
+4,5300,Utilities,P&L
+5,5400,Repairs and Maintenance,P&L
+6,5500,Office Supplies,P&L
+7,5600,Agency Staff,P&L
+8,5700,Medical Supplies,P&L
+9,5800,Training,P&L
+10,5900,Waste Management,P&L
+11,6000,IT Costs,P&L
+12,2100,Accounts Payable,Balance Sheet
+13,2200,Accruals,Balance Sheet
+14,9999,Rounding Off,P&L

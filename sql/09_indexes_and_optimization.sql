@@ -1,0 +1,607 @@
+-- 09_indexes_and_optimization.sql
+-- Purpose: Add indexes for join, filter and reporting performance.
+-- PostgreSQL automatically creates indexes for PRIMARY KEY and UNIQUE constraints.
+-- The indexes below are additional indexes for foreign keys and reporting filters.
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_po_subsidiary_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_purchase_orders(subsidiary_id).
+--
+-- Target:
+-- Index object: idx_silver_po_subsidiary_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_po_subsidiary_id ON silver.s_purchase_orders(subsidiary_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_po_vendor_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_purchase_orders(vendor_id).
+--
+-- Target:
+-- Index object: idx_silver_po_vendor_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_po_vendor_id ON silver.s_purchase_orders(vendor_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_po_project_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_purchase_orders(project_id).
+--
+-- Target:
+-- Index object: idx_silver_po_project_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_po_project_id ON silver.s_purchase_orders(project_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_po_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_purchase_orders(po_date).
+--
+-- Target:
+-- Index object: idx_silver_po_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_po_date ON silver.s_purchase_orders(po_date);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_po_lines_po_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_po_lines(po_id).
+--
+-- Target:
+-- Index object: idx_silver_po_lines_po_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_po_lines_po_id ON silver.s_po_lines(po_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_po_lines_account_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_po_lines(account_id).
+--
+-- Target:
+-- Index object: idx_silver_po_lines_account_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_po_lines_account_id ON silver.s_po_lines(account_id);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_grn_po_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_goods_receipts(po_id).
+--
+-- Target:
+-- Index object: idx_silver_grn_po_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_grn_po_id ON silver.s_goods_receipts(po_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_grn_subsidiary_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_goods_receipts(subsidiary_id).
+--
+-- Target:
+-- Index object: idx_silver_grn_subsidiary_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_grn_subsidiary_id ON silver.s_goods_receipts(subsidiary_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_grn_receipt_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_goods_receipts(receipt_date).
+--
+-- Target:
+-- Index object: idx_silver_grn_receipt_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_grn_receipt_date ON silver.s_goods_receipts(receipt_date);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_vendor_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(vendor_id).
+--
+-- Target:
+-- Index object: idx_silver_invoices_vendor_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_vendor_id ON silver.s_invoices(vendor_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_subsidiary_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(subsidiary_id).
+--
+-- Target:
+-- Index object: idx_silver_invoices_subsidiary_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_subsidiary_id ON silver.s_invoices(subsidiary_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_po_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(po_id).
+--
+-- Target:
+-- Index object: idx_silver_invoices_po_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_po_id ON silver.s_invoices(po_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_project_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(project_id).
+--
+-- Target:
+-- Index object: idx_silver_invoices_project_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_project_id ON silver.s_invoices(project_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_invoice_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(invoice_date).
+--
+-- Target:
+-- Index object: idx_silver_invoices_invoice_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_invoice_date ON silver.s_invoices(invoice_date);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_due_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(due_date).
+--
+-- Target:
+-- Index object: idx_silver_invoices_due_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_due_date ON silver.s_invoices(due_date);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoice_lines_invoice_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoice_lines(invoice_id).
+--
+-- Target:
+-- Index object: idx_silver_invoice_lines_invoice_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoice_lines_invoice_id ON silver.s_invoice_lines(invoice_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoice_lines_account_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoice_lines(account_id).
+--
+-- Target:
+-- Index object: idx_silver_invoice_lines_account_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoice_lines_account_id ON silver.s_invoice_lines(account_id);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_payments_invoice_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_payments(invoice_id).
+--
+-- Target:
+-- Index object: idx_silver_payments_invoice_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_payments_invoice_id ON silver.s_payments(invoice_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_payments_vendor_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_payments(vendor_id).
+--
+-- Target:
+-- Index object: idx_silver_payments_vendor_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_payments_vendor_id ON silver.s_payments(vendor_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_payments_payment_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_payments(payment_date).
+--
+-- Target:
+-- Index object: idx_silver_payments_payment_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_payments_payment_date ON silver.s_payments(payment_date);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_vendor_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(vendor_id, invoice_date).
+--
+-- Target:
+-- Index object: idx_silver_invoices_vendor_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_vendor_date ON silver.s_invoices(vendor_id, invoice_date);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_invoices_subsidiary_due_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_invoices(subsidiary_id, due_date).
+--
+-- Target:
+-- Index object: idx_silver_invoices_subsidiary_due_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_invoices_subsidiary_due_date ON silver.s_invoices(subsidiary_id, due_date);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_silver_payments_vendor_payment_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from silver.s_payments(vendor_id, payment_date).
+--
+-- Target:
+-- Index object: idx_silver_payments_vendor_payment_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_silver_payments_vendor_payment_date ON silver.s_payments(vendor_id, payment_date);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_invoices_vendor_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_invoices(vendor_id).
+--
+-- Target:
+-- Index object: idx_gold_fact_invoices_vendor_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_invoices_vendor_id ON gold.gold_fact_invoices(vendor_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_invoices_subsidiary_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_invoices(subsidiary_id).
+--
+-- Target:
+-- Index object: idx_gold_fact_invoices_subsidiary_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_invoices_subsidiary_id ON gold.gold_fact_invoices(subsidiary_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_invoices_invoice_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_invoices(invoice_date).
+--
+-- Target:
+-- Index object: idx_gold_fact_invoices_invoice_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_invoices_invoice_date ON gold.gold_fact_invoices(invoice_date);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_invoices_due_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_invoices(due_date).
+--
+-- Target:
+-- Index object: idx_gold_fact_invoices_due_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_invoices_due_date ON gold.gold_fact_invoices(due_date);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_invoices_outstanding to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_invoices(outstanding_amount).
+--
+-- Target:
+-- Index object: idx_gold_fact_invoices_outstanding
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_invoices_outstanding ON gold.gold_fact_invoices(outstanding_amount);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_payments_invoice_id to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_payments(invoice_id).
+--
+-- Target:
+-- Index object: idx_gold_fact_payments_invoice_id
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_payments_invoice_id ON gold.gold_fact_payments(invoice_id);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_payments_payment_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_payments(payment_date).
+--
+-- Target:
+-- Index object: idx_gold_fact_payments_payment_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_payments_payment_date ON gold.gold_fact_payments(payment_date);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_3way_match_status to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_3way_match(match_status).
+--
+-- Target:
+-- Index object: idx_gold_fact_3way_match_status
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_3way_match_status ON gold.gold_fact_3way_match(match_status);
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Create index idx_gold_fact_accruals_receipt_date to improve query performance.
+--
+-- Data Source:
+-- Existing table column(s) from gold.gold_fact_accruals(receipt_date).
+--
+-- Target:
+-- Index object: idx_gold_fact_accruals_receipt_date
+--
+-- Formula / Logic:
+-- PostgreSQL uses this index to speed up joins, filters or date lookups
+-- involving the indexed column(s).
+-- ------------------------------------------------------------
+CREATE INDEX idx_gold_fact_accruals_receipt_date ON gold.gold_fact_accruals(receipt_date);
+
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- silver.s_purchase_orders
+--
+-- Target:
+-- PostgreSQL planner statistics for silver.s_purchase_orders
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE silver.s_purchase_orders;
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- silver.s_invoices
+--
+-- Target:
+-- PostgreSQL planner statistics for silver.s_invoices
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE silver.s_invoices;
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- silver.s_payments
+--
+-- Target:
+-- PostgreSQL planner statistics for silver.s_payments
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE silver.s_payments;
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- silver.s_goods_receipts
+--
+-- Target:
+-- PostgreSQL planner statistics for silver.s_goods_receipts
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE silver.s_goods_receipts;
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- gold.gold_fact_invoices
+--
+-- Target:
+-- PostgreSQL planner statistics for gold.gold_fact_invoices
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE gold.gold_fact_invoices;
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- gold.gold_fact_payments
+--
+-- Target:
+-- PostgreSQL planner statistics for gold.gold_fact_payments
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE gold.gold_fact_payments;
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- gold.gold_fact_3way_match
+--
+-- Target:
+-- PostgreSQL planner statistics for gold.gold_fact_3way_match
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE gold.gold_fact_3way_match;
+-- ------------------------------------------------------------
+-- Query Purpose:
+-- Update PostgreSQL query planner statistics.
+--
+-- Data Source:
+-- gold.gold_fact_accruals
+--
+-- Target:
+-- PostgreSQL planner statistics for gold.gold_fact_accruals
+--
+-- Formula / Logic:
+-- ANALYZE samples table data so PostgreSQL can choose better query plans.
+-- ------------------------------------------------------------
+ANALYZE gold.gold_fact_accruals;
